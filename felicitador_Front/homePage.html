@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home page</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.11.2/css/all.min.css">
+    <link rel="stylesheet" href="./css/home-page-style.css">
+    <link rel="stylesheet" href="./css/style.css">
+    <script src="https://kit.fontawesome.com/a125d431ce.js" crossorigin="anonymous"></script>
+    <style>
+        
+    </style>
+</head>
+<body>
+    <header>
+        <!-- Imagen del encabezado -->
+        <div class="header-image">
+            <img src="images/EscudoUDG.webp" alt="Logo">
+        </div>
+        
+        <!-- Menú principal -->
+        <nav>
+            <h1 style="text-align: left; font: 200; font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;">Felicitador Automático</h1>
+            <ul>
+                <li>
+                    <a href="">
+                        <span>Lista de Reconocimientos de hoy📖</span>
+                        <span></i></span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <br>
+
+        <br>
+        <div id="formulario-crear">
+            <h2>Crear Nuevo Profesor</h2>
+            <form id="form-crear-profesor">
+                <div>
+                    <label for="matricula">Matrícula:</label>
+                    <input type="number" id="matricula" required>
+                </div>
+                <div>
+                    <label for="nombre">Nombre:</label>
+                    <input type="text" id="nombre" required>
+                </div>
+                <div>
+                    <label for="apellidos">Apellidos:</label>
+                    <input type="text" id="apellidos" required>
+                </div>
+                <div>
+                    <label for="fecha_nacimiento">Fecha de Nacimiento (AAAA-MM-DD):</label>
+                    <input type="date" id="fecha_nacimiento" required>
+                </div>
+                <div>
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div>
+                    <!--<label for="total_reconocimientos">Total Reconocimientos:</label>-->
+                    <input type="hidden" id="total_reconocimientos" value="0">
+                </div>
+                <div>
+                    <label for="calificacion">Calificación:</label>
+                    <!--<input type="number" step="0.1" min="0" max="5" id="calificacion" value="0.0">-->
+                    <select id="calificacion">
+                        <option value="0">0</option>
+                        <option value="0.1">0.1</option>
+                        <option value="0.2">0.2</option>
+                        <option value="0.3">0.3</option>
+                        <option value="0.4">0.4</option>
+                        <option value="0.5">0.5</option>
+                        <option value="0.6">0.6</option>
+                        <option value="0.7">0.7</option>
+                        <option value="0.8">0.8</option>
+                        <option value="0.9">0.9</option>
+                        <option value="1">1</option>
+                        <option value="1.1">1.1</option>
+                        <option value="1.2">1.2</option>
+                        <option value="1.3">1.3</option>
+                        <option value="1.4">1.4</option>
+                        <option value="1.5">1.5</option>
+                        <option value="1.6">1.6</option>
+                        <option value="1.7">1.7</option>
+                        <option value="1.8">1.8</option>
+                        <option value="1.9">1.9</option>
+                        <option value="2">2</option>
+                        <option value="2.1">2.1</option>
+                        <option value="2.2">2.2</option>
+                        <option value="2.3">2.3</option>
+                        <option value="2.4">2.4</option>
+                        <option value="2.5">2.5</option>
+                        <option value="2.6">2.6</option>
+                        <option value="2.7">2.7</option>
+                        <option value="2.8">2.8</option>
+                        <option value="2.9">2.9</option>
+                        <option value="3">3</option>
+                        <option value="3.1">3.1</option>
+                        <option value="3.2">3.2</option>
+                        <option value="3.3">3.3</option>
+                        <option value="3.4">3.4</option>
+                        <option value="3.5">3.5</option>
+                        <option value="3.6">3.6</option>
+                        <option value="3.7">3.7</option>
+                        <option value="3.8">3.8</option>
+                        <option value="3.9">3.9</option>
+                        <option value="4">4</option>
+                        <option value="4.1">4.1</option>
+                        <option value="4.2">4.2</option>
+                        <option value="4.3">4.3</option>
+                        <option value="4.4">4.4</option>
+                        <option value="4.5">4.5</option>
+                        <option value="4.6">4.6</option>
+                        <option value="4.7">4.7</option>
+                        <option value="4.8">4.8</option>
+                        <option value="4.9">4.9</option>
+                        <option value="5">5</option>
+                    </select>
+                </div>
+                <br>
+                <center> <button type="submit">Guardar</button>  </center>
+                
+            <div id="mensaje-creacion" class="mensaje"></div>
+        </div> </form>
+           
+    
+        <div id="lista-profesores">
+    
+            <h2>Lista de Profesores</h2>
+            <br>
+            <table id="tabla-profesores">
+                <thead>
+                    <tr>
+                        <th>Matrícula</th>
+                        <th>Nombre</th>
+                        <th>Apellidos</th>
+                        <th>Fecha de Nacimiento</th>
+                        <th style="text-align: center;">Email</th>
+                        <th>Reconocimientos</th>
+                        <th>Calificación</th>
+                        <th style="text-align: center;"> Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    </tbody>
+            </table>
+            <div id="mensaje-listado" class="mensaje"></div>
+        </div>
+    
+        <div id="formulario-editar" style="display: none;">
+            <h2>Editar Profesor</h2>
+            <form id="form-editar-profesor">
+                <div>
+                    <label for="editar-matricula">Matrícula:</label>
+                    <input type="number" id="editar-matricula" required>
+                </div>
+                <div>
+                    <label for="editar-nombre">Nombre:</label>
+                    <input type="text" id="editar-nombre" required>
+                </div>
+                <div>
+                    <label for="editar-apellidos">Apellidos:</label>
+                    <input type="text" id="editar-apellidos" required>
+                </div>
+                <div>
+                    <label for="editar-fecha_nacimiento">Fecha de Nacimiento (AAAA-MM-DD):</label>
+                    <input type="date" id="editar-fecha_nacimiento" required>
+                </div>
+                <div>
+                    <label for="editar-email">Email:</label>
+                    <input type="email" id="editar-email" required>
+                </div>
+                <div>
+                    <!--<label for="editar-total_reconocimientos">Total Reconocimientos:</label>-->
+                    <input type="hidden" id="editar-total_reconocimientos" value="0">
+                </div>
+                <div>
+                    <label for="editar-calificacion">Calificación:</label>
+                    <!--<input type="number" step="0.1" id="editar-calificacion" value="0.0">-->
+                    <select id="editar-calificacion">
+                        <option value="0">0</option>
+                        <option value="0.1">0.1</option>
+                        <option value="0.2">0.2</option>
+                        <option value="0.3">0.3</option>
+                        <option value="0.4">0.4</option>
+                        <option value="0.5">0.5</option>
+                        <option value="0.6">0.6</option>
+                        <option value="0.7">0.7</option>
+                        <option value="0.8">0.8</option>
+                        <option value="0.9">0.9</option>
+                        <option value="1">1</option>
+                        <option value="1.1">1.1</option>
+                        <option value="1.2">1.2</option>
+                        <option value="1.3">1.3</option>
+                        <option value="1.4">1.4</option>
+                        <option value="1.5">1.5</option>
+                        <option value="1.6">1.6</option>
+                        <option value="1.7">1.7</option>
+                        <option value="1.8">1.8</option>
+                        <option value="1.9">1.9</option>
+                        <option value="2">2</option>
+                        <option value="2.1">2.1</option>
+                        <option value="2.2">2.2</option>
+                        <option value="2.3">2.3</option>
+                        <option value="2.4">2.4</option>
+                        <option value="2.5">2.5</option>
+                        <option value="2.6">2.6</option>
+                        <option value="2.7">2.7</option>
+                        <option value="2.8">2.8</option>
+                        <option value="2.9">2.9</option>
+                        <option value="3">3</option>
+                        <option value="3.1">3.1</option>
+                        <option value="3.2">3.2</option>
+                        <option value="3.3">3.3</option>
+                        <option value="3.4">3.4</option>
+                        <option value="3.5">3.5</option>
+                        <option value="3.6">3.6</option>
+                        <option value="3.7">3.7</option>
+                        <option value="3.8">3.8</option>
+                        <option value="3.9">3.9</option>
+                        <option value="4">4</option>
+                        <option value="4.1">4.1</option>
+                        <option value="4.2">4.2</option>
+                        <option value="4.3">4.3</option>
+                        <option value="4.4">4.4</option>
+                        <option value="4.5">4.5</option>
+                        <option value="4.6">4.6</option>
+                        <option value="4.7">4.7</option>
+                        <option value="4.8">4.8</option>
+                        <option value="4.9">4.9</option>
+                        <option value="5">5</option>
+                    </select>
+                </div>
+                <center>
+                <button type="submit">Guardar Cambios</button>
+                <button type="button" id="cancelar-edicion">Cancelar</button>
+                </center>
+            </form>
+            <div id="mensaje-edicion" class="mensaje"></div>
+        </div>
+    
+    
+    </main>
+
+    <script>
+        
+        
+    </script>
+    <script src="./js/home.js"></script>
+    <script src="./js/script.js"></script>
+
+</body>
+</html>

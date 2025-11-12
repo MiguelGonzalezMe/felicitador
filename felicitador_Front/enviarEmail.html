@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enviar Email</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.11.2/css/all.min.css">
+    <link rel="stylesheet" href="./css/home-page-style.css">
+    <link rel="stylesheet" href="./css/style.css">
+    <script src="https://kit.fontawesome.com/a125d431ce.js" crossorigin="anonymous"></script>
+    <style>
+        
+    </style>
+</head>
+<body>
+    <header>
+        <!-- Imagen del encabezado -->
+        <div class="header-image">
+            <img src="images/EscudoUDG.webp" alt="Logo">
+        </div>
+        
+        
+        <!-- Menú principal -->
+        <nav>
+            <h1 style="text-align: left; font: 200; font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;">Felicitador Automático</h1>
+            <ul>
+                                
+                <li>
+                    <a href="homePage.html">
+                        <span>Home page 🏠</span>
+                        <span></span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Enviar Correo</h1>    
+    <div id="formulario-enviar-correo">
+        
+        <form id="correoForm">
+            
+            <div>
+            <center>
+            <label for="matricula" style="text-align: center;">Matrícula del Profesor:</label>
+            <input type="number" id="matricula" name="matricula" required style="text-align: center; font-size: large;" readonly>
+            <br><br>
+            <label for="cuerpo">Cuerpo del Correo:</label>
+            <textarea id="cuerpo" name="cuerpo" required style="height: 300px;width: 400px; font-size: x-large;"></textarea>
+            <br><br>
+            <button type="submit">Enviar</button>
+            </center>
+            
+            </div>
+    
+            <div id="mensaje-enviado" class="mensaje"></div>
+        
+        </div> </form>
+       
+    </main>
+
+    <script src="./js/sendCorreo.js"></script>
+
+</body>
+</html>

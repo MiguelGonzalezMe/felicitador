@@ -1,0 +1,11 @@
+# Archivos y carpetas generados por Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Carpeta del entorno virtual
+env/
+
+# Variables de entorno (credenciales)
+#.env
